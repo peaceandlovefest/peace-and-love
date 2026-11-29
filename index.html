@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Peace &amp; Love 2027</title>
+<meta name="description" content="Peace & Love Festival returns in 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Karla:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+/* Landing: a slow descent. Night sky full of peace signs -> earth that gets
+   darker as the mycelium gets brighter, thicker and more colourful. */
+body.landing {
+  background: #050208;
+  --earth-top: #08040e;
+  --forest-ground: #0f160b;
+}
+
+/* ---------- Above ground: night sky, peace signs for stars ---------- */
+.sky {
+  position: relative; z-index: 2; overflow: hidden;
+  height: 100vh; height: 100svh; min-height: 600px; max-height: 1200px;
+  background: #0b0626;
+}
+#sky-canvas { position: absolute; left: 0; top: 0; display: block; }
+.sky-title {
+  position: absolute; left: 0; right: 0; top: 11%; z-index: 2;
+  display: grid; justify-items: center; padding-inline: 16px; text-align: center;
+}
+.sky-title h1 { margin: 0; width: min(100%, 920px, 110vh); }
+.sky-title svg { width: 100%; height: auto; display: block; overflow: visible; }
+.sky-title text {
+  font-family: var(--display); fill: #fff3c4;
+}
+.sky-title .glow {
+  filter: drop-shadow(0 0 6px rgba(255, 61, 154, .9)) drop-shadow(0 0 22px rgba(155, 77, 255, .8)) drop-shadow(0 0 48px rgba(25, 214, 198, .45));
+}
+.date {
+  margin-top: clamp(.6rem, 2vw, 1.4rem);
+  font: 700 clamp(1rem, 2.6vw, 1.5rem)/1.2 var(--body); letter-spacing: .22em; text-transform: uppercase;
+  color: #fff3c4; text-shadow: 0 0 14px rgba(255, 61, 154, .8);
+}
+.scroll-cue {
+  position: absolute; left: 50%; bottom: 26px; z-index: 4; transform: translateX(-50%);
+  width: 64px; height: 58px; display: block;
+  filter: drop-shadow(0 0 10px rgba(255, 61, 154, .8)) drop-shadow(0 0 26px rgba(255, 61, 154, .45));
+}
+.scroll-cue svg { width: 100%; height: 100%; display: block; overflow: visible; transition: transform .2s ease; }
+.scroll-cue:hover svg { transform: scale(1.1); }
+.scroll-cue:focus-visible { outline: 3px solid var(--paper); outline-offset: 4px; border-radius: 12px; }
+@media (prefers-reduced-motion: no-preference) { .scroll-cue { animation: bob 2.2s ease-in-out infinite; } }
+@keyframes bob { 0%, 100% { transform: translate(-50%, 0); } 50% { transform: translate(-50%, 8px); } }
+@media (max-width: 600px) { .sky-title { top: 21%; } }
+.menu .tickets-pill { margin-left: auto; }
+
+/* ---------- Earth ---------- */
+.earth {
+  position: relative;
+  height: 360vh; height: 360svh; min-height: 2400px;
+  background: linear-gradient(to bottom,
+    var(--earth-top) 0%, #0b0609 5%, #160d0b 11%, #25180f 17%, #352315 23%, #3f2a18 28%, #3a2616 33%, #2a1b10 40%, #1a110b 48%, #0d0808 57%, #07040a 68%, #050208 100%);
+}
+.tiles canvas { position: absolute; left: 0; display: block; }
+#pulses { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
+
+.core {
+  position: absolute; left: 0; right: 0; bottom: 8vh; z-index: 3;
+  display: grid; justify-items: center; gap: 2.2rem; padding-inline: 16px; text-align: center;
+}
+.core-title {
+  font-family: var(--display); font-size: clamp(2.6rem, 9vw, 5.5rem); line-height: 1;
+  color: var(--paper);
+  text-shadow: 0 2px 6px rgba(5, 2, 8, .9), 0 0 18px rgba(255, 61, 154, .9), 0 0 42px rgba(155, 77, 255, .8);
+  padding: .4em .8em;
+  background: radial-gradient(closest-side, rgba(5, 2, 8, .7), rgba(5, 2, 8, 0));
+}
+.orbs { display: flex; flex-wrap: wrap; justify-content: center; gap: clamp(1rem, 4vw, 2.5rem); }
+.orbs a {
+  width: clamp(120px, 30vw, 160px); aspect-ratio: 1; max-width: 100%; border-radius: 50%;
+  display: grid; place-items: center; text-decoration: none;
+  font: 700 var(--step-0) var(--body); letter-spacing: .08em; text-transform: uppercase; color: var(--ink);
+  background: radial-gradient(circle at 35% 30%, #fffbea 0%, var(--c) 42%, var(--c) 100%);
+  box-shadow: 0 0 24px var(--c), 0 0 70px var(--c), inset 0 0 0 3px rgba(42, 16, 54, .35);
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.orbs a:hover, .orbs a:focus-visible { transform: scale(1.1); box-shadow: 0 0 36px var(--c), 0 0 110px var(--c), inset 0 0 0 3px rgba(42, 16, 54, .35); }
+.orbs a:focus-visible { outline: 3px solid var(--paper); outline-offset: 6px; border-radius: 50%; }
+@media (prefers-reduced-motion: no-preference) {
+  .orbs a { animation: pulse 3.6s ease-in-out infinite; }
+  }
+@keyframes pulse { 0%, 100% { translate: 0 -5px; } 50% { translate: 0 5px; } }
+</style>
+</head>
+<body class="landing">
+
+<header class="menu">
+  <a class="btn tickets-pill" href="tickets.html">Get tickets</a>
+</header>
+
+<main>
+  <!-- 1. THE NIGHT SKY -->
+  <section class="sky" id="sky">
+    <canvas id="sky-canvas" aria-hidden="true"></canvas>
+    <div class="sky-title">
+      <h1 aria-label="Peace and Love Festival">
+        <svg viewBox="0 0 1000 400" class="glow" aria-hidden="true">
+          <path id="arc" d="M 20 270 Q 500 10 980 270" fill="none"/>
+          <text font-size="118" text-anchor="middle"><textPath href="#arc" startOffset="50%">Peace &amp; Love</textPath></text>
+          <text x="500" y="365" font-size="92" text-anchor="middle">Festival</text>
+        </svg>
+      </h1>
+      <!-- CHANGE THE DATE HERE -->
+      <p class="date">9–10 July 2027</p>
+    </div>
+    <a class="scroll-cue" href="#earth" aria-label="Scroll down">
+      <svg viewBox="0 0 64 58" aria-hidden="true">
+        <path d="M32 55 C12 41 2 31 2 18 C2 9 9 3 17 3 C24 3 29 7 32 12 C35 7 40 3 47 3 C55 3 62 9 62 18 C62 31 52 41 32 55 Z" fill="#ff3d9a" stroke="#2a1036" stroke-width="3" stroke-linejoin="round"/>
+        <path d="M32 17 V35 M24 28 L32 36 L40 28" fill="none" stroke="#fff6e3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </section>
+
+  <!-- 3. UNDER THE EARTH -->
+  <section class="earth" id="earth">
+    <div class="tiles" id="tiles" aria-hidden="true"></div>
+    <div class="core" id="core">
+      <p class="core-title">Peace &amp; Love</p>
+      <nav class="orbs" aria-label="Tickets">
+        <a href="tickets.html" style="--c:#ff3d9a">Tickets</a>
+      </nav>
+    </div>
+  </section>
+</main>
+
+<canvas id="pulses" aria-hidden="true"></canvas>
+
+<script src="assets/site.js"></script>
+<script>
+(function () {
+  var PAL = ['#ff3d9a', '#ff8a1f', '#ffe14d', '#19d6c6', '#3d6bff', '#9b4dff', '#ff4a3d', '#8de33a'];
+  var INK = '#2a1036';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function rng(a) {
+    return function () {
+      a |= 0; a = a + 0x6D2B79F5 | 0;
+      var t = Math.imul(a ^ a >>> 15, 1 | a);
+      t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+      return ((t ^ t >>> 14) >>> 0) / 4294967296;
+    };
+  }
+  function setup(cv, w, h, maxDpr) {
+    var d = Math.min(window.devicePixelRatio || 1, maxDpr || 2);
+    cv.width = Math.round(w * d); cv.height = Math.round(h * d);
+    cv.style.width = w + 'px'; cv.style.height = h + 'px';
+    var c = cv.getContext('2d'); c.setTransform(d, 0, 0, d, 0, 0);
+    return c;
+  }
+  function rgba(hex, a) {
+    var n = parseInt(hex.slice(1), 16);
+    return 'rgba(' + (n >> 16 & 255) + ',' + (n >> 8 & 255) + ',' + (n & 255) + ',' + a + ')';
+  }
+
+  /* =====================================================
+     1. NIGHT SKY: peace signs and hearts for stars
+     ===================================================== */
+  var sky = document.getElementById('sky'), scv = document.getElementById('sky-canvas');
+  var mushAnchors = [];
+  var sctx, SW, SH, bgLayer, fgLayer, stars = [], sprites = {}, shooter = null, nextShoot = 3, skyVisible = true;
+  var STAR_COLS = ['#fff3c4', '#ffd1ec', '#b7f5ec', '#d9c2ff', '#ffe14d', '#ff8fc8'];
+
+  function peacePath(c, cx, cy, r) {
+    c.beginPath(); c.arc(cx, cy, r, 0, Math.PI * 2);
+    c.moveTo(cx, cy - r); c.lineTo(cx, cy + r);
+    c.moveTo(cx, cy); c.lineTo(cx - r * .707, cy + r * .707);
+    c.moveTo(cx, cy); c.lineTo(cx + r * .707, cy + r * .707);
+  }
+  function heartPath(c, cx, cy, r) {
+    c.beginPath(); c.moveTo(cx, cy + r * .85);
+    c.bezierCurveTo(cx - r * 1.3, cy, cx - r * .8, cy - r * 1.05, cx, cy - r * .35);
+    c.bezierCurveTo(cx + r * .8, cy - r * 1.05, cx + r * 1.3, cy, cx, cy + r * .85);
+  }
+  function makeSprites() {
+    STAR_COLS.forEach(function (col) {
+      ['peace', 'heart'].forEach(function (type) {
+        var cv = document.createElement('canvas'); cv.width = cv.height = 64;
+        var c = cv.getContext('2d');
+        c.shadowColor = col; c.shadowBlur = 10;
+        c.strokeStyle = col; c.fillStyle = col; c.lineWidth = 5; c.lineCap = 'round';
+        if (type === 'peace') { peacePath(c, 32, 32, 18); c.stroke(); c.stroke(); }
+        else { heartPath(c, 32, 33, 18); c.fill(); c.fill(); }
+        sprites[col + type] = cv;
+      });
+    });
+  }
+
+  function horizonY(x, base, amp, f, ph) { return SH * base + Math.sin(x * f + ph) * amp + Math.sin(x * f * 2.7 + ph * 2) * amp * .35; }
+
+  function buildSky() {
+    SW = sky.clientWidth; SH = sky.clientHeight;
+    sctx = setup(scv, SW, SH, 2);
+    var R = rng(42), d = Math.min(window.devicePixelRatio || 1, 2);
+    mushAnchors = [];
+
+    // background: sky gradient, horizon glow, peace-sign moon
+    bgLayer = document.createElement('canvas'); bgLayer.width = SW * d; bgLayer.height = SH * d;
+    var b = bgLayer.getContext('2d'); b.scale(d, d);
+    var g = b.createLinearGradient(0, 0, 0, SH);
+    g.addColorStop(0, '#07041c'); g.addColorStop(.35, '#170a3d'); g.addColorStop(.62, '#3a1058');
+    g.addColorStop(.8, '#8a2468'); g.addColorStop(.9, '#d4486a'); g.addColorStop(1, '#ff8a4c');
+    b.fillStyle = g; b.fillRect(0, 0, SW, SH);
+    var narrow = SW < 600, mr = Math.max(26, Math.min(SW, SH) * .055), mx = narrow ? SW * .16 : SW * .85, my = narrow ? 46 + mr : SH * .12 + mr;
+    var mg = b.createRadialGradient(mx, my, 0, mx, my, mr * 5);
+    mg.addColorStop(0, 'rgba(255,243,196,.35)'); mg.addColorStop(1, 'rgba(255,243,196,0)');
+    b.fillStyle = mg; b.fillRect(mx - mr * 5, my - mr * 5, mr * 10, mr * 10);
+    b.fillStyle = '#fff3c4'; b.beginPath(); b.arc(mx, my, mr, 0, Math.PI * 2); b.fill();
+    b.strokeStyle = '#3a1058'; b.lineWidth = mr * .14; b.lineCap = 'round';
+    peacePath(b, mx, my, mr * .78); b.stroke();
+
+    // foreground: two rows of pine silhouettes and a few glowing mushrooms
+    fgLayer = document.createElement('canvas'); fgLayer.width = SW * d; fgLayer.height = SH * d;
+    var f = fgLayer.getContext('2d'); f.scale(d, d);
+    function ridge(base, amp, freq, ph, col, treeMin, treeMax, spacing) {
+      f.fillStyle = col; f.beginPath(); f.moveTo(0, SH);
+      for (var x = 0; x <= SW + 6; x += 6) f.lineTo(x, horizonY(x, base, amp, freq, ph));
+      f.lineTo(SW, SH); f.closePath(); f.fill();
+      for (var tx = -10; tx < SW + 20; tx += spacing * (.6 + R() * .8)) {
+        var gy = horizonY(tx, base, amp, freq, ph) + 4, h = treeMin + R() * (treeMax - treeMin), w = h * (.28 + R() * .1);
+        f.beginPath();
+        for (var k = 0; k < 4; k++) {
+          var ty = gy - h * (k / 4), tw = w * (1 - k * .2);
+          f.moveTo(tx - tw, ty); f.lineTo(tx, ty - h * .42); f.lineTo(tx + tw, ty);
+        }
+        f.fill();
+        f.fillRect(tx - w * .08, gy - 2, w * .16, 8);
+      }
+    }
+    var k1 = Math.max(.6, Math.min(1.2, SH / 900));
+    ridge(.80, SH * .025, .004, 1, '#1d0a2c', 30 * k1, 70 * k1, 16);
+    ridge(.88, SH * .02, .006, 4, '#08040e', 50 * k1, 120 * k1, 26);
+    var mushCols = ['#ff3d9a', '#ff4a3d', '#ffe14d', '#19d6c6', '#b47bff'];
+    for (var m = 0; m < Math.max(5, SW / 110); m++) {
+      var x = R() * SW, y = horizonY(x, .88, SH * .02, .006, 4) + 10 + R() * (SH * .08), s = 5 + R() * 9, col = mushCols[(R() * mushCols.length) | 0];
+      // roots: threads from the bottom of the stem down to the edge of the earth
+      for (var rr = 0; rr < 3; rr++) {
+        var px = x + (R() - .5) * s * .3, py = y, ang = Math.PI / 2 + (R() - .5) * 1.1, pts2 = [px, py];
+        while (py < SH) {
+          ang += (R() - .5) * .45; ang += (Math.PI / 2 - ang) * .08;
+          px += Math.cos(ang) * 4; py = Math.min(SH, py + Math.sin(ang) * 4); pts2.push(px, py);
+        }
+        f.lineCap = 'round'; f.lineJoin = 'round';
+        [[5, .14], [1.4, .75]].forEach(function (st) {
+          f.beginPath(); f.moveTo(pts2[0], pts2[1]);
+          for (var q = 2; q < pts2.length; q += 2) f.lineTo(pts2[q], pts2[q + 1]);
+          f.strokeStyle = rgba(col, st[1]); f.lineWidth = st[0]; f.stroke();
+        });
+        mushAnchors.push({ x: px, a: ang, tint: col });
+      }
+      var mg2 = f.createRadialGradient(x, y - s, 0, x, y - s, s * 3);
+      mg2.addColorStop(0, rgba(col, .55)); mg2.addColorStop(1, rgba(col, 0));
+      f.fillStyle = mg2; f.fillRect(x - s * 3, y - s * 4, s * 6, s * 6);
+      f.fillStyle = '#e9dcc0'; f.fillRect(x - s * .18, y - s * .8, s * .36, s * .8);
+      f.fillStyle = col; f.beginPath(); f.ellipse(x, y - s * .8, s * .75, s * .55, 0, Math.PI, 0); f.fill();
+    }
+
+    // the stars
+    stars = [];
+    var n = Math.round(Math.min(300, SW * SH / 4200));
+    for (var i = 0; i < n; i++) {
+      var r = R(), size = r < .7 ? 5 + R() * 4 : r < .95 ? 10 + R() * 6 : 18 + R() * 8;
+      var sx = R() * SW, sy = R() * SH * .8;
+      if (Math.hypot(sx - mx, sy - my) < mr * 1.6) continue;
+      stars.push({
+        x: sx, y: sy, s: size, rot: (R() - .5) * .6,
+        spr: STAR_COLS[(R() * STAR_COLS.length) | 0] + (R() < .75 ? 'peace' : 'heart'),
+        ph: R() * 6.28, sp: .6 + R() * 1.8
+      });
+    }
+  }
+
+  function drawSky(dt, t) {
+    var c = sctx;
+    c.drawImage(bgLayer, 0, 0, SW, SH);
+    for (var i = 0; i < stars.length; i++) {
+      var st = stars[i];
+      c.globalAlpha = .35 + .65 * (.5 + .5 * Math.sin(t * st.sp + st.ph));
+      c.save(); c.translate(st.x, st.y); c.rotate(st.rot);
+      c.drawImage(sprites[st.spr], -st.s, -st.s, st.s * 2, st.s * 2);
+      c.restore();
+    }
+    c.globalAlpha = 1;
+    // shooting peace sign every few seconds
+    nextShoot -= dt;
+    if (!shooter && nextShoot <= 0 && !reduce) {
+      shooter = { x: SW * (.1 + Math.random() * .5), y: SH * (.05 + Math.random() * .25), vx: SW * .55, vy: SH * .22, life: 1.1 };
+      nextShoot = 4 + Math.random() * 6;
+    }
+    if (shooter) {
+      shooter.x += shooter.vx * dt; shooter.y += shooter.vy * dt; shooter.life -= dt;
+      for (var k = 0; k < 14; k++) {
+        c.globalAlpha = Math.max(0, shooter.life) * (1 - k / 14) * .8;
+        c.drawImage(sprites['#fff3c4peace'], shooter.x - k * shooter.vx * .012 - 10, shooter.y - k * shooter.vy * .012 - 10, 20 - k, 20 - k);
+      }
+      c.globalAlpha = 1;
+      if (shooter.life <= 0) shooter = null;
+    }
+    c.drawImage(fgLayer, 0, 0, SW, SH);
+  }
+
+  /* =====================================================
+     3. EARTH + MYCELIUM
+     ===================================================== */
+  var earth = document.getElementById('earth'), tilesEl = document.getElementById('tiles'), core = document.getElementById('core');
+  var EW, EH, net = [], coreX, coreY;
+
+  function grow(W, H) {
+    var R = rng(2027), lines = [], stack = [], total = 0, MAX = 140000;
+    var bands = 12;
+    for (var b = 0; b < bands; b++) {
+      var d0 = b / bands, count = Math.round((W / 380 + 1) * (1 + d0 * d0 * 7));
+      for (var i = 0; i < count; i++) stack.push({ x: R() * W, y: (b + R()) / bands * H * .95, a: R() * Math.PI * 2, gen: 0, life: 50 + R() * 90 });
+    }
+    for (var s = 0; s < W / 45; s++) stack.push({ x: R() * W, y: 2, a: Math.PI / 2 + (R() - .5) * 1.2, gen: 0, life: 70 + R() * 90 });
+    // threads that carry on from the mushroom roots above ground
+    mushAnchors.forEach(function (m) { stack.push({ x: m.x, y: 1, a: m.a, gen: 0, life: 110 + R() * 60, tint: m.tint }); });
+
+    // shuffle seeds so every depth gets its share
+    for (var q = stack.length - 1; q > 0; q--) { var z = (R() * (q + 1)) | 0, tmp = stack[q]; stack[q] = stack[z]; stack[z] = tmp; }
+    var seeds = stack; stack = [];
+    for (var si = 0; si < seeds.length && total < MAX; si++) {
+      var seedD = Math.max(0, Math.min(1, seeds[si].y / H));
+      var budget = (seeds[si].tint ? 240 : 180) + 1300 * seedD * seedD, used = 0;
+      stack.push(seeds[si]);
+      while (stack.length && used < budget) {
+      var sd = stack.pop(), x = sd.x, y = sd.y, a = sd.a, pts = [x, y], minY = y, maxY = y;
+      for (var k = 0; k < sd.life; k++) {
+        var d = Math.max(0, Math.min(1, y / H));
+        a += (R() - .5) * .5;
+        if (d > .7) { // deep threads are drawn towards the glowing heart
+          var ta = Math.atan2(coreY - y, coreX - x), diff = Math.atan2(Math.sin(ta - a), Math.cos(ta - a));
+          a += diff * .05 * (d - .7) * 3.3;
+        }
+        x += Math.cos(a) * 5; y += Math.sin(a) * 5;
+        if (x < -20 || x > W + 20 || y < 0 || y > H) break;
+        pts.push(x, y); total++; used++;
+        if (y < minY) minY = y; if (y > maxY) maxY = y;
+        if (sd.gen < 5 && R() < .012 + .04 * d) stack.push({ x: x, y: y, a: a + (R() < .5 ? -1 : 1) * (.45 + R() * .7), gen: sd.gen + 1, life: sd.life * .65, tint: sd.tint });
+      }
+      if (pts.length >= 6) {
+        var dd = Math.max(0, Math.min(1, sd.y / H));
+        var colour = Math.min(1, dd * 1.5);
+        var hue = Math.round((sd.x / W * 160 + dd * 300 + R() * 50 + 280) % 360);
+        var sat = Math.round(10 + 90 * colour), lit = Math.round(82 - 22 * colour);
+        var alpha = .2 + .78 * Math.min(1, dd * 1.2);
+        lines.push({
+          pts: pts, d: dd, gen: sd.gen, minY: minY, maxY: maxY, hue: hue,
+          lw: (.5 + 3.6 * Math.pow(dd, 1.6)) * Math.max(.35, 1 - sd.gen * .16),
+          col: 'hsla(' + hue + ',' + sat + '%,' + lit + '%,' + alpha.toFixed(2) + ')',
+          glow: 'hsla(' + hue + ',' + sat + '%,' + lit + '%,' + (alpha * .16).toFixed(3) + ')'
+        });
+        if (sd.tint) { // mushroom threads keep their mushroom's colour, fading as they go deeper
+          var ta2 = Math.max(.12, .55 - dd * 3.5), Lt = lines[lines.length - 1];
+          Lt.col = rgba(sd.tint, ta2.toFixed(2)); Lt.glow = rgba(sd.tint, (ta2 * .18).toFixed(3));
+          Lt.lw = Math.max(Lt.lw, 1.1 * Math.max(.4, 1 - sd.gen * .2));
+        }
+      }
+      }
+      stack = [];
+    }
+    return lines;
+  }
+
+  function renderTile(c, y0, y1) {
+    var R = rng(99 + y0);
+    var cnt = EW * (y1 - y0) / 6500;
+    for (var k = 0; k < cnt; k++) {
+      var x = R() * EW, y = y0 + R() * (y1 - y0), d = y / EH;
+      if (R() < d * 1.2) continue;
+      c.fillStyle = 'rgba(' + Math.round(150 - d * 80) + ',' + Math.round(118 - d * 70) + ',' + Math.round(88 - d * 60) + ',' + (.35 * (1 - d)).toFixed(2) + ')';
+      c.beginPath(); c.ellipse(x, y, 2 + R() * 9, 1.5 + R() * 5, R() * 3, 0, Math.PI * 2); c.fill();
+    }
+    c.globalCompositeOperation = 'lighter';
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    for (var i = 0; i < net.length; i++) {
+      var L = net[i];
+      if (L.maxY < y0 - 30 || L.minY > y1 + 30) continue;
+      c.beginPath(); c.moveTo(L.pts[0], L.pts[1]);
+      for (var p = 2; p < L.pts.length; p += 2) c.lineTo(L.pts[p], L.pts[p + 1]);
+      c.strokeStyle = L.glow; c.lineWidth = L.lw * 5; c.stroke();
+      c.strokeStyle = L.col; c.lineWidth = L.lw; c.stroke();
+      if (L.gen > 0) { c.fillStyle = L.col; c.beginPath(); c.arc(L.pts[0], L.pts[1], L.lw * 1.3 + .8, 0, Math.PI * 2); c.fill(); }
+    }
+    var gr = Math.min(EW, 1000) * .55;
+    if (coreY + gr > y0 && coreY - gr < y1) {
+      var g = c.createRadialGradient(coreX, coreY, 0, coreX, coreY, gr);
+      g.addColorStop(0, 'rgba(255,240,220,.45)'); g.addColorStop(.25, 'rgba(255,61,154,.28)');
+      g.addColorStop(.55, 'rgba(155,77,255,.14)'); g.addColorStop(1, 'rgba(25,214,198,0)');
+      c.fillStyle = g; c.fillRect(coreX - gr, coreY - gr, gr * 2, gr * 2);
+    }
+    c.globalCompositeOperation = 'source-over';
+  }
+
+  function buildEarth() {
+    EW = earth.clientWidth; EH = earth.clientHeight;
+    coreX = EW / 2; coreY = core.offsetTop + core.offsetHeight * .5;
+    net = grow(EW, EH);
+    tilesEl.innerHTML = '';
+    var TH = 1024;
+    for (var i = 0; i * TH < EH; i++) {
+      var cv = document.createElement('canvas'), h = Math.min(TH, EH - i * TH);
+      cv.style.top = (i * TH) + 'px';
+      var c = setup(cv, EW, h, 1.5);
+      c.translate(0, -i * TH);
+      renderTile(c, i * TH, i * TH + h);
+      tilesEl.appendChild(cv);
+    }
+    initPulses();
+  }
+
+  /* travelling light along the threads */
+  var pcv = document.getElementById('pulses'), pctx, PW, PH, pulses = [], cands = [];
+  function sizePulses() { PW = window.innerWidth; PH = window.innerHeight; pctx = setup(pcv, PW, PH, 2); }
+  function newPulse() {
+    var L;
+    for (var t = 0; t < 8; t++) { L = cands[(Math.random() * cands.length) | 0]; if (Math.random() < L.d * L.d + .04) break; }
+    var n = L.pts.length / 2, fwd = Math.random() < .5;
+    return { L: L, p: fwd ? 0 : n - 1, dir: fwd ? 1 : -1, v: (4 + Math.random() * 8) * (.5 + L.d) };
+  }
+  function initPulses() {
+    cands = net.filter(function (L) { return L.pts.length >= 20 && L.d > .12; });
+    pulses = [];
+    if (!cands.length) return;
+    var n = Math.round(Math.min(160, 50 + EW / 10));
+    for (var i = 0; i < n; i++) { var p = newPulse(); p.p = Math.random() * (p.L.pts.length / 2 - 1); pulses.push(p); }
+  }
+  function drawPulses(dt) {
+    var r = earth.getBoundingClientRect();
+    pctx.clearRect(0, 0, PW, PH);
+    if (r.bottom < 0 || r.top > PH || !pulses.length) return;
+    pctx.save();
+    pctx.beginPath(); pctx.rect(0, Math.max(0, r.top), PW, Math.min(PH, r.bottom) - Math.max(0, r.top)); pctx.clip();
+    pctx.globalCompositeOperation = 'lighter';
+    for (var i = 0; i < pulses.length; i++) {
+      var q = pulses[i], L = q.L, n = L.pts.length / 2;
+      q.p += q.v * dt * q.dir;
+      if (q.p < 0 || q.p > n - 1) { pulses[i] = newPulse(); continue; }
+      for (var k = 0; k < 7; k++) {
+        var pp = q.p - k * 1.1 * q.dir;
+        if (pp < 0 || pp > n - 1) break;
+        var j = Math.floor(pp), f = pp - j, j2 = Math.min(n - 1, j + 1);
+        var x = L.pts[j * 2] + (L.pts[j2 * 2] - L.pts[j * 2]) * f;
+        var y = r.top + L.pts[j * 2 + 1] + (L.pts[j2 * 2 + 1] - L.pts[j * 2 + 1]) * f;
+        if (y < -20 || y > PH + 20) break;
+        var a = 1 - k / 7;
+        if (k === 0) {
+          pctx.fillStyle = 'hsla(' + L.hue + ',100%,70%,' + (.28 * (.4 + L.d)).toFixed(2) + ')';
+          pctx.beginPath(); pctx.arc(x, y, 4 + 7 * L.d, 0, Math.PI * 2); pctx.fill();
+        }
+        pctx.fillStyle = 'hsla(' + L.hue + ',100%,80%,' + (a * (.35 + .65 * L.d)).toFixed(2) + ')';
+        pctx.beginPath(); pctx.arc(x, y, (1 + 1.6 * L.d) * (1 - k * .08), 0, Math.PI * 2); pctx.fill();
+      }
+    }
+    pctx.restore();
+  }
+
+  /* =====================================================
+     LOOP AND RESIZE
+     ===================================================== */
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function (es) { skyVisible = es[0].isIntersecting; }).observe(sky);
+  }
+
+  var last = 0, t0 = 0;
+  function loop(now) {
+    var dt = Math.min(.05, (now - (last || now)) / 1000); last = now; t0 += dt;
+    if (skyVisible) drawSky(dt, t0);
+    drawPulses(dt);
+    requestAnimationFrame(loop);
+  }
+
+  function buildAll() {
+    buildSky(); buildEarth(); sizePulses();
+    if (reduce) drawSky(0, 0);
+  }
+
+  makeSprites();
+  buildAll();
+  if (!reduce) requestAnimationFrame(loop);
+
+  var lastW = window.innerWidth, rt;
+  window.addEventListener('resize', function () {
+    clearTimeout(rt);
+    rt = setTimeout(function () {
+      sizePulses();
+      if (Math.abs(window.innerWidth - lastW) > 40 || sky.clientHeight !== SH) {
+        lastW = window.innerWidth; buildAll();
+      }
+    }, 250);
+  });
+})();
+</script>
+</body>
+</html>

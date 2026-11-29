@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tickets · Peace &amp; Love</title>
+<meta name="description" content="Buy tickets for Peace & Love Festival 2027.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Karla:wght@400;700&display=swap">
+<link rel="stylesheet" href="assets/site.css">
+<style>
+  body { background: #0f160b; color: var(--ink); }
+  .backdrop {
+    position: fixed; inset: -60px; z-index: -1;
+    background: url("images/poster.jpg") center / cover no-repeat;
+    filter: blur(40px) saturate(1.2) brightness(.45);
+  }
+  .buy {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(1.5rem, 4vw, 3rem);
+    align-items: start; max-width: 1160px; margin-inline: auto;
+    padding-inline: var(--gutter); padding-block: 6.5rem 4rem;
+  }
+  .poster-col { margin: 0; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 90px); }
+  .poster-col img {
+    width: 100%; height: auto; border-radius: 22px; border: 3px solid var(--ink);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, .6);
+  }
+  .ticket-col { display: grid; gap: 1.2rem; min-width: 0; }
+  @media (max-width: 860px) {
+    .buy { grid-template-columns: 1fr; padding-top: 5.5rem; }
+    .poster-col { position: static; max-width: 34rem; justify-self: center; }
+  }
+
+  .page-title { margin-bottom: 0; }
+  .when {
+    font: 700 var(--step-1) var(--body); letter-spacing: .18em; text-transform: uppercase;
+    color: #fff3c4; text-shadow: 0 2px 8px rgba(0, 0, 0, .6);
+  }
+  .ticket { display: grid; grid-template-columns: 1fr auto; gap: .4rem 1.2rem; align-items: center; }
+  .ticket h2 { font-family: var(--display); font-size: var(--step-2); line-height: 1.1; }
+  .ticket .price { font-family: var(--display); font-size: var(--step-2); line-height: 1; text-align: right; }
+  .ticket .price small { display: block; font: 700 .8rem var(--body); color: var(--muted); }
+  .ticket ul { grid-column: 1 / -1; margin: 0; padding-left: 1.2rem; display: grid; gap: .2rem; }
+  .ticket .btn { grid-column: 1 / -1; margin-top: .4rem; }
+  .ticket.featured { background: var(--yellow); }
+
+  .meter { display: grid; gap: .5rem; }
+  .meter .bar { height: 20px; border: 3px solid var(--ink); border-radius: 999px; background: var(--paper-2); overflow: hidden; }
+  .meter .bar i {
+    display: block; height: 100%; width: var(--sold, 0%);
+    background: repeating-linear-gradient(-45deg, var(--pink) 0 14px, var(--orange) 14px 28px);
+  }
+  .meter p { font-weight: 700; font-variant-numeric: tabular-nums; }
+</style>
+</head>
+<body>
+<div class="backdrop" aria-hidden="true"></div>
+
+<header class="menu">
+  <a class="home" href="index.html">Peace &amp; Love</a>
+</header>
+
+<main class="buy">
+  <figure class="poster-col">
+    <img src="images/poster.jpg" width="1024" height="1536"
+      alt="Peace and Love Festival 2027 poster: a bear in a feathered hat DJs on a tree stump at sunset while a stag, fox, badger, hare and squirrel dance among red mushrooms, watched by owls and robins in the trees.">
+  </figure>
+
+  <div class="ticket-col">
+    <h1 class="page-title">Tickets</h1>
+    <!-- CHANGE THE DATE HERE -->
+    <p class="when">Friday 9 – Saturday 10 July 2027</p>
+
+    <article class="panel ticket">
+      <h2>Early Bird</h2>
+      <p class="price">£120<small>per person</small></p>
+      <ul>
+        <li>The first 100 tickets only</li>
+        <li>Full weekend, camping included</li>
+      </ul>
+      <!-- PASTE YOUR STRIPE PAYMENT LINK between the quotes below -->
+      <a class="btn" href="https://buy.stripe.com/REPLACE_EARLY" target="_blank" rel="noopener">Buy Early Bird</a>
+    </article>
+
+    <article class="panel ticket featured">
+      <h2>Regular</h2>
+      <p class="price">£145<small>per person</small></p>
+      <ul>
+        <li>Full weekend, camping included</li>
+      </ul>
+      <!-- PASTE YOUR STRIPE PAYMENT LINK between the quotes below -->
+      <a class="btn" href="https://buy.stripe.com/REPLACE_REGULAR" target="_blank" rel="noopener">Buy Regular</a>
+    </article>
+
+
+    <div class="panel">
+      <div class="meter">
+        <!-- Update the percentage (--sold) and the text below as tickets sell -->
+        <div class="bar"><i style="--sold: 0%"></i></div>
+        <p>0 of 300 tickets claimed</p>
+      </div>
+      <p class="muted">Payments are handled securely by Stripe and you'll get an email receipt straight away. We'll email the location and arrival details closer to the date.</p>
+    </div>
+  </div>
+</main>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
