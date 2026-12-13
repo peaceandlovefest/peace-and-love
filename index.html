@@ -4,15 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Peace &amp; Love 2027</title>
+<meta name="claude:search" content="A festival landing page set in a night sky full of twinkling peace signs above a dark pine forest. Scrolling down drops beneath the ground into glowing, colourful mycelium threads, past the headline acts, to a tickets button. Psychedelic, hippie festival website.">
 <meta name="description" content="Peace & Love Festival returns in 2027.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Shrikhand&family=Karla:wght@400;700&display=swap">
 <link rel="stylesheet" href="assets/site.css">
 <style>
 /* Landing: a slow descent. Night sky full of peace signs -> earth that gets
    darker as the mycelium gets brighter, thicker and more colourful. */
-body.landing {
+:root, body.landing {
   background: #050208;
   --earth-top: #08040e;
   --forest-ground: #0f160b;
@@ -58,11 +56,40 @@ body.landing {
 /* ---------- Earth ---------- */
 .earth {
   position: relative;
-  height: 360vh; height: 360svh; min-height: 2400px;
+  height: 420vh; height: 420svh; min-height: 3000px;
   background: linear-gradient(to bottom,
     var(--earth-top) 0%, #0b0609 5%, #160d0b 11%, #25180f 17%, #352315 23%, #3f2a18 28%, #3a2616 33%, #2a1b10 40%, #1a110b 48%, #0d0808 57%, #07040a 68%, #050208 100%);
 }
 .tiles canvas { position: absolute; left: 0; display: block; }
+/* ---------- Line-up: just the names, glowing over the network ---------- */
+.lineup {
+  position: relative; z-index: 3;
+  max-width: 1040px; margin-inline: auto;
+  padding: 18vh 16px 0;
+  display: grid; gap: 1.4rem; justify-items: center; text-align: center;
+}
+.lineup h2 {
+  font: 700 .9rem/1.2 var(--body); letter-spacing: .26em; text-transform: uppercase; color: #b7f5ec;
+  text-shadow: 0 0 12px rgba(25, 214, 198, .7);
+}
+.acts { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; justify-items: center; }
+.acts li {
+  font-family: var(--display); line-height: 1.1; text-wrap: balance;
+  font-size: clamp(1.9rem, 6vw, 3.4rem); color: var(--c, #fff3c4);
+  text-shadow: 0 2px 6px rgba(5, 2, 8, .95), 0 0 18px var(--g, rgba(255, 61, 154, .75));
+}
+.acts li:nth-child(4n+1) { --c: #fff3c4; --g: rgba(255, 61, 154, .8); }
+.acts li:nth-child(4n+2) { --c: #ff8fc8; --g: rgba(255, 61, 154, .7); }
+.acts li:nth-child(4n+3) { --c: #b7f5ec; --g: rgba(25, 214, 198, .7); }
+.acts li:nth-child(4n+4) { --c: #ffe14d; --g: rgba(255, 138, 31, .7); }
+
+.scroll-cue.inline {
+  position: relative; left: auto; bottom: auto; transform: none; margin-top: 1.2rem;
+}
+@media (prefers-reduced-motion: no-preference) { .scroll-cue.inline { animation: bob-y 2.2s ease-in-out infinite; } }
+@keyframes bob-y { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(8px); } }
+.core { scroll-margin-top: 30vh; }
+
 #pulses { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none; }
 
 .core {
@@ -112,9 +139,9 @@ body.landing {
         </svg>
       </h1>
       <!-- CHANGE THE DATE HERE -->
-      <p class="date">9–10 July 2027</p>
+      <p class="date">2–3 July 2027</p>
     </div>
-    <a class="scroll-cue" href="#earth" aria-label="Scroll down">
+    <a class="scroll-cue" href="#lineup" aria-label="Scroll down to the line-up">
       <svg viewBox="0 0 64 58" aria-hidden="true">
         <path d="M32 55 C12 41 2 31 2 18 C2 9 9 3 17 3 C24 3 29 7 32 12 C35 7 40 3 47 3 C55 3 62 9 62 18 C62 31 52 41 32 55 Z" fill="#ff3d9a" stroke="#2a1036" stroke-width="3" stroke-linejoin="round"/>
         <path d="M32 17 V35 M24 28 L32 36 L40 28" fill="none" stroke="#fff6e3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
@@ -125,6 +152,27 @@ body.landing {
   <!-- 3. UNDER THE EARTH -->
   <section class="earth" id="earth">
     <div class="tiles" id="tiles" aria-hidden="true"></div>
+
+    <!-- 2. THE LINE-UP: add, remove or reorder names here, one <li> per act -->
+    <section class="lineup" id="lineup" aria-labelledby="lineup-title">
+      <h2 id="lineup-title">Headline acts</h2>
+      <ul class="acts">
+        <li>People's Front Room House Band</li>
+        <li>Reggae Band</li>
+        <li>Itchy Rich</li>
+        <li>Crissy Kybosh</li>
+        <li>Charlotte W</li>
+        <li>DJ Davey</li>
+        <li>Joey G</li>
+      </ul>
+
+      <a class="scroll-cue inline" href="#core" aria-label="Scroll down to tickets">
+        <svg viewBox="0 0 64 58" aria-hidden="true">
+          <path d="M32 55 C12 41 2 31 2 18 C2 9 9 3 17 3 C24 3 29 7 32 12 C35 7 40 3 47 3 C55 3 62 9 62 18 C62 31 52 41 32 55 Z" fill="#ff3d9a" stroke="#2a1036" stroke-width="3" stroke-linejoin="round"/>
+          <path d="M32 17 V35 M24 28 L32 36 L40 28" fill="none" stroke="#fff6e3" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </section>
     <div class="core" id="core">
       <p class="core-title">Peace &amp; Love</p>
       <nav class="orbs" aria-label="Tickets">
